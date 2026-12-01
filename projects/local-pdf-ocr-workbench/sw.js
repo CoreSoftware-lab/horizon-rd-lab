@@ -1,4 +1,4 @@
-const CACHE_NAME = "flagship-workbench-v1";
+const CACHE_NAME = "flagship-workbench-v2";
 const OFFLINE_URL = "./offline.html";
 
 const PRELOAD_ASSETS = [
