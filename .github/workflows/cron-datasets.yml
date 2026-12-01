@@ -1,0 +1,59 @@
+name: Cron — GitHub Trending Datasets Tracker
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # Every 6 hours, max 10 min per run per AO Protocol
+  workflow_dispatch:
+
+jobs:
+  update-datasets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch GitHub trending datasets
+        id: fetch
+        run: |
+          echo "Fetching GitHub trending repositories..."
+          curl -sL "https://github.com/trending?since=daily" > /tmp/trending.html
+          python3 << 'PYEOF'
+import re, json, html
+
+with open('/tmp/trending.html', 'r', encoding='utf-8') as f:
+    content = f.read()
+
+repos = []
+pattern = r'<article[^>]*class="Box-row"[^>]*>(.*?)</article>'
+for m in re.finditer(pattern, content, re.DOTALL):
+    block = m.group(1)
+    title_match = re.search(r'href="([^"]+)"', block)
+    desc_match = re.search(r'<p[^>]*>(.*?)</p>', block, re.DOTALL)
+    stars_match = re.search(r'aria-label="([\d,]+) stars"', block)
+    forks_match = re.search(r'aria-label="([\d,]+) forks"', block)
+    if title_match:
+        desc = ''
+        if desc_match:
+            desc = html.unescape(re.sub(r'<[^>]+>', '', desc_match.group(1))).strip()
+        stars = int(stars_match.group(1).replace(',', '')) if stars_match else 0
+        forks = int(forks_match.group(1).replace(',', '')) if forks_match else 0
+        repos.append({
+            'repo': title_match.group(1).strip(),
+            'description': desc,
+            'stars': stars,
+            'forks': forks,
+        })
+
+with open('data/github-trending-datasets.json', 'w') as f:
+    json.dump(repos, f, indent=2)
+
+print(f"Updated {len(repos)} datasets")
+PYEOF
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "Horizon Inc Bot"
+          git config user.email "bot@horizon-inc.internal"
+          git add data/github-trending-datasets.json
+          git commit -m "chore: update GitHub trending datasets" || echo "No changes to commit"
+          git push || echo "Push skipped"

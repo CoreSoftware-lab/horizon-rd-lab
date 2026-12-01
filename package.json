@@ -1,0 +1,12 @@
+{
+  "name": "horizon-rd-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Horizon Inc. R&D Lab — zero-cost static web utilities and data trackers",
+  "scripts": {
+    "build": "echo 'Static build — no compile step required'",
+    "deploy": "echo 'Deploy via Cloudflare Pages / GitHub Actions'",
+    "lint": "echo 'Static files — no lint step required'"
+  },
+  "license": "MIT"
+}

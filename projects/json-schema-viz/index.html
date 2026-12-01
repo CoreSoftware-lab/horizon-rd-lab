@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Schema Validator &amp; Visualizer | Horizon Inc.</title>
+  <meta name="description" content="Client-side JSON schema validation and visualization. Zero backend, zero network after load, works offline.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>JSON Schema Validator &amp; Visualizer</h1>
+      <p class="tagline">Validate JSON against a schema — client-side, private, offline-capable</p>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="pane">
+        <label for="json-input">JSON</label>
+        <textarea id="json-input" placeholder='{"name": "Alice", "age": 30}'></textarea>
+      </div>
+      <div class="pane">
+        <label for="schema-input">JSON Schema</label>
+        <textarea id="schema-input" placeholder='{"type": "object", "properties": {"name": {"type": "string"}, "age": {"type": "integer"}}, "required": ["name"]}'></textarea>
+      </div>
+      <button id="validate-btn" type="button">Validate</button>
+    </section>
+
+    <section id="output" class="card hidden">
+      <h2>Results</h2>
+      <div id="valid-badge" class="badge"></div>
+      <div id="errors"></div>
+      <div id="tree"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Horizon Inc. R&amp;D Lab &middot; Zero-cost, static-first &middot; Deployed on Cloudflare Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const toggle = document.getElementById('theme-toggle');
+      const html = document.documentElement;
+      const saved = localStorage.getItem('theme');
+      if (saved) {
+        html.setAttribute('data-theme', saved);
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        html.setAttribute('data-theme', 'dark');
+      }
+      toggle.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+    })();
+  </script>
+</body>
+</html>

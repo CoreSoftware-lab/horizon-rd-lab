@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Trending Datasets | Horizon Inc.</title>
+  <meta name="description" content="Self-updating tracker of GitHub trending repositories tagged with dataset, csv, json, or data. Updated every 6 hours via GitHub Actions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>GitHub Trending Datasets</h1>
+    <p class="tagline">Self-updating discovery of open datasets on GitHub — updated every 6 hours</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="meta">
+        <span id="updated">Last updated: —</span>
+        <span id="count">0 datasets</span>
+      </div>
+      <table id="datasets-table">
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Description</th>
+            <th>Stars</th>
+            <th>Forks</th>
+            <th>Tags</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="hidden">No data yet. Run the GitHub Actions cron to populate.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Horizon Inc. R&amp;D Lab &middot; Zero-cost, static-first &middot; Data via GitHub API, deployed on Cloudflare Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

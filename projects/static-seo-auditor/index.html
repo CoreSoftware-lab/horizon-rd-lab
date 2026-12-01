@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Site SEO Auditor | Horizon Inc.</title>
+  <meta name="description" content="Free client-side SEO audit tool. No backend, no paid APIs, zero dependencies.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Static Site SEO Auditor</h1>
+    <p class="tagline">100% client-side SEO audit — free, private, zero dependencies</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="url-input">Enter a URL to audit:</label>
+      <div class="input-group">
+        <input type="url" id="url-input" placeholder="https://example.com" required>
+        <button id="audit-btn" type="button">Audit</button>
+      </div>
+      <p class="hint">Paste HTML directly if the site blocks fetching:</p>
+      <textarea id="html-input" placeholder="Paste full HTML here..."></textarea>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Audit Results</h2>
+      <div class="score-badge" id="score">—</div>
+      <div class="checks" id="checks"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Horizon Inc. R&amp;D Lab &middot; Zero-cost, static-first &middot; Deployed on Cloudflare Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

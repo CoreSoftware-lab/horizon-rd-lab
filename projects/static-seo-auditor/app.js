@@ -1,0 +1,102 @@
+(function () {
+  const urlInput = document.getElementById('url-input');
+  const htmlInput = document.getElementById('html-input');
+  const auditBtn = document.getElementById('audit-btn');
+  const results = document.getElementById('results');
+  const scoreEl = document.getElementById('score');
+  const checksEl = document.getElementById('checks');
+
+  auditBtn.addEventListener('click', async () => {
+    const url = urlInput.value.trim();
+    const html = htmlInput.value.trim();
+    let pageHtml = '';
+
+    if (html) {
+      pageHtml = html;
+    } else if (url) {
+      try {
+        const res = await fetch(url);
+        pageHtml = await res.text();
+      } catch (err) {
+        alert('Could not fetch URL. Try pasting HTML instead.');
+        return;
+      }
+    } else {
+      alert('Please enter a URL or paste HTML.');
+      return;
+    }
+
+    const doc = new DOMParser().parseFromString(pageHtml, 'text/html');
+    const checks = [];
+    let score = 100;
+
+    // Title
+    const title = doc.querySelector('title');
+    if (title && title.textContent.trim().length > 0) {
+      checks.push({ name: 'Title tag present', pass: true });
+    } else {
+      checks.push({ name: 'Title tag present', pass: false });
+      score -= 20;
+    }
+
+    // Meta description
+    const desc = doc.querySelector('meta[name="description"]');
+    if (desc && desc.content.trim().length > 0) {
+      checks.push({ name: 'Meta description present', pass: true });
+    } else {
+      checks.push({ name: 'Meta description present', pass: false });
+      score -= 15;
+    }
+
+    // H1
+    const h1 = doc.querySelector('h1');
+    if (h1) {
+      checks.push({ name: 'H1 heading present', pass: true });
+    } else {
+      checks.push({ name: 'H1 heading present', pass: false });
+      score -= 15;
+    }
+
+    // Image alt text
+    const imgs = doc.querySelectorAll('img');
+    const missingAlt = Array.from(imgs).filter(img => !img.alt);
+    if (missingAlt.length === 0) {
+      checks.push({ name: 'All images have alt text', pass: true });
+    } else {
+      checks.push({ name: 'All images have alt text', pass: false, detail: `${missingAlt.length} missing` });
+      score -= 20;
+    }
+
+    // Links
+    const links = doc.querySelectorAll('a[href]');
+    const broken = Array.from(links).filter(a => a.href.startsWith('#') || a.href === '');
+    if (broken.length === 0) {
+      checks.push({ name: 'No empty or anchor-only links', pass: true });
+    } else {
+      checks.push({ name: 'No empty or anchor-only links', pass: false, detail: `${broken.length} found` });
+      score -= 10;
+    }
+
+    // Viewport
+    const viewport = doc.querySelector('meta[name="viewport"]');
+    if (viewport) {
+      checks.push({ name: 'Viewport meta tag present', pass: true });
+    } else {
+      checks.push({ name: 'Viewport meta tag present', pass: false });
+      score -= 10;
+    }
+
+    if (score < 0) score = 0;
+
+    scoreEl.textContent = `${score}/100`;
+    checksEl.innerHTML = checks.map(c => `
+      <div class="check">
+        <span class="${c.pass ? 'pass' : 'fail'}">${c.pass ? '✓' : '✗'}</span>
+        ${c.name}${c.detail ? ' — ' + c.detail : ''}
+      </div>
+    `).join('');
+
+    results.classList.remove('hidden');
+    results.scrollIntoView({ behavior: 'smooth' });
+  });
+})();

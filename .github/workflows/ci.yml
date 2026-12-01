@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate HTML files
+        run: |
+          for f in $(find . -name "*.html" -not -path "*/node_modules/*"); do
+            if ! grep -q "<!DOCTYPE html>" "$f"; then
+              echo "::error file=$f::Missing DOCTYPE declaration"
+              exit 1
+            fi
+          done
+
+      - name: Validate JSON files
+        run: |
+          for f in $(find data -name "*.json" -not -path "*/node_modules/*" 2>/dev/null); do
+            python3 -m json.tool "$f" > /dev/null || { echo "::error file=$f::Invalid JSON"; exit 1; }
+          done
+
+      - name: Check file size limits
+        run: |
+          max_size=1048576
+          for f in $(find . -type f -not -path "*/node_modules/*" -not -path "*/.git/*"); do
+            size=$(stat -c%s "$f")
+            if [ "$size" -gt "$max_size" ]; then
+              echo "::error file=$f::File exceeds 1MB limit ($size bytes)"
+              exit 1
+            fi
+          done
+
+      - name: Check total repo size
+        run: |
+          total=$(du -sb . --exclude=.git --exclude=node_modules | cut -f1)
+          if [ "$total" -gt 2097152 ]; then
+            echo "::error::Repository exceeds 2MB limit ($total bytes)"
+            exit 1
+          done
+
+      - name: Secret scan
+        run: |
+          if grep -rEi "(api[_-]?key|secret|token|password)\s*[:=]\s*['\"]?[a-zA-Z0-9]{20}" . --exclude-dir=.git --exclude-dir=node_modules; then
+            echo "::error::Potential secret detected in repository"
+            exit 1
+          fi

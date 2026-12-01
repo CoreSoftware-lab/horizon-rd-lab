@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horizon Inc. R&amp;D Lab</title>
+  <meta name="description" content="Zero-cost static web utilities and self-updating public data trackers by Horizon Inc.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111827;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --card: #f9fafb;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; padding: 2rem; max-width: 720px; margin: 0 auto; }
+    header { margin-bottom: 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    .tagline { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1rem; }
+    h2 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--accent); }
+    ul { list-style: none; padding-left: 0; }
+    li { margin-bottom: 0.5rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; text-align: center; border-top: 1px solid var(--border); padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Horizon Inc. R&amp;D Lab</h1>
+    <p class="tagline">Zero-cost static web utilities and self-updating public data trackers</p>
+    <p class="meta">Built on AO Protocol v2.0 &middot; GitHub Actions + Cloudflare Pages &middot; Zero-cost infrastructure</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="projects/static-seo-auditor/index.html">Static Site SEO Auditor</a> — Client-side SEO audit tool, zero dependencies</li>
+        <li><a href="projects/github-trending-datasets/index.html">GitHub Trending Datasets Tracker</a> — Self-updating dataset discovery dashboard</li>
+        <li><a href="projects/json-schema-viz/index.html">JSON Schema Validator &amp; Visualizer</a> — Client-side JSON schema validation</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Constraints (AO Protocol v2.0)</h2>
+      <ul>
+        <li>Static output only: HTML, CSS, JS, JSON</li>
+        <li>Hosting: Cloudflare Pages via GitHub push</li>
+        <li>Compute: GitHub Actions cron, max 10 min per run</li>
+        <li>State: Versioned JSON/Markdown files only — no paid databases</li>
+        <li>No paid services, no external account creation</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Horizon Inc. R&amp;D Lab &middot; Division B — R&amp;D Innovation &middot; Zero-cost, static-first</p>
+  </footer>
+</body>
+</html>
