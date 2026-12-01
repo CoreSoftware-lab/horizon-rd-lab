@@ -28,6 +28,7 @@
         <span class="status-indicator status-online"></span>
         <span class="badge-text">100% Local &amp; Offline Ready — Your Files Never Leave This Device</span>
       </div>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
     </div>
   </nav>
 
@@ -157,5 +158,6 @@
   <!-- pdf.js from CDN for client-side PDF rendering -->
   <script src="pdf.min.js"></script>
   <script src="app.js"></script>
+  <script>(function(){const t=document.getElementById('theme-toggle');const h=document.documentElement;const s=localStorage.getItem('theme');if(s){h.setAttribute('data-theme',s)}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){h.setAttribute('data-theme','dark')}t.addEventListener('click',()=>{const c=h.getAttribute('data-theme');const n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n)})})();</script>
 </body>
 </html>

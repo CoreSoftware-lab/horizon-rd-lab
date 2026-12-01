@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WebGPU-accelerated image filter processing entirely in-browser. No uploads. No server.">
+<title>WebGPU Image Filters | Horizon Inc. R&D Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-mark">WI</div>
+        <div class="brand-text">
+          <span class="brand-name">WebGPU Image Filters</span>
+          <span class="brand-sub">Horizon Inc. R&amp;D Lab — Zero-Backend Utility</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="#" class="nav-link active">Image Filters</a>
+        <a href="../json-schema-viz/index.html" class="nav-link">JSON Schema Validator</a>
+        <a href="../static-seo-auditor/index.html" class="nav-link">SEO Auditor</a>
+        <a href="../flagship-portal/index.html" class="nav-link">Flagship Portal</a>
+      </div>
+      <div class="status-badge">
+        <span class="badge-dot" id="gpu-dot"></span>
+        <span class="badge-text" id="gpu-text">Checking WebGPU…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero-title">Client-Side Image Filter Processing</h1>
+      <p class="hero-sub">
+        GPU-accelerated image filters via WebGPU compute shaders, running entirely in your browser.
+        No files are uploaded. No server is involved. Your images never leave your device.
+      </p>
+    </section>
+
+    <section class="workbench">
+      <div class="panel panel-input">
+        <div class="panel-title">Input Image</div>
+        <div class="drop-zone" id="drop-zone">
+          <p>Drag an image here, or click to browse</p>
+          <input type="file" id="file-input" accept="image/*" hidden>
+        </div>
+        <canvas id="input-canvas" class="preview-canvas" hidden></canvas>
+      </div>
+
+      <div class="panel panel-controls">
+        <div class="panel-title">Filters</div>
+        <div class="filter-list">
+          <div class="filter-item">
+            <label>Grayscale</label>
+            <input type="range" id="filter-grayscale" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="filter-item">
+            <label>Sepia</label>
+            <input type="range" id="filter-sepia" min="0" max="1" step="0.01" value="0">
+          </div>
+          <div class="filter-item">
+            <label>Blur</label>
+            <input type="range" id="filter-blur" min="0" max="10" step="0.5" value="0">
+          </div>
+          <div class="filter-item">
+            <label>Brightness</label>
+            <input type="range" id="filter-brightness" min="0" max="2" step="0.01" value="1">
+          </div>
+          <div class="filter-item">
+            <label>Contrast</label>
+            <input type="range" id="filter-contrast" min="0" max="2" step="0.01" value="1">
+          </div>
+          <div class="filter-item">
+            <label>Saturate</label>
+            <input type="range" id="filter-saturate" min="0" max="2" step="0.01" value="1">
+          </div>
+          <div class="filter-item">
+            <label>Invert</label>
+            <input type="range" id="filter-invert" min="0" max="1" step="0.01" value="0">
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-primary" id="btn-reset">Reset Filters</button>
+          <button class="btn btn-outline" id="btn-download" hidden>Download Image</button>
+        </div>
+        <div class="engine-info" id="engine-info">
+          <span class="engine-label">Engine:</span>
+          <span class="engine-value" id="engine-value">WebGPU</span>
+        </div>
+      </div>
+
+      <div class="panel panel-output">
+        <div class="panel-title">Output Image</div>
+        <canvas id="output-canvas" class="preview-canvas"></canvas>
+        <div class="no-image" id="no-image">No image loaded</div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>How it works</h2>
+      <ul>
+        <li><strong>WebGPU compute shader</strong> runs the filter convolution on the GPU, in parallel per pixel.</li>
+        <li><strong>Canvas 2D fallback</strong> automatically kicks in if WebGPU is unavailable.</li>
+        <li><strong>Zero backend:</strong> all processing is client-side; no image data ever leaves your browser.</li>
+        <li><strong>Static-first:</strong> pure HTML/CSS/JS, deployable to GitHub Pages or Cloudflare Pages with no build step.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Horizon Inc. All rights reserved.</p>
+      <p class="footer-note">Built for the Horizon Inc. Autonomous Operations Protocol v1.0 &middot; Zero-cost infrastructure</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

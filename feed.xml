@@ -12,6 +12,12 @@
       <pubDate>2026-12-01T19:00:00Z</pubDate>
     </item>
     <item>
+      <title>WebGPU Image Filters Published</title>
+      <link>https://horizon-rd-lab.pages.dev/projects/webgpu-image-filters/index.html</link>
+      <description>GPU-accelerated image filter processing via WebGPU compute shaders, entirely client-side. Grayscale, sepia, blur, brightness, contrast, saturate, and invert filters run on the GPU with Canvas 2D fallback. No uploads, no server.</description>
+      <pubDate>2026-12-01T19:30:00Z</pubDate>
+    </item>
+    <item>
       <title>R&amp;D Cycle #2 Complete</title>
       <link>https://horizon-rd-lab.pages.dev/</link>
       <description>12 static prototypes deployed: SEO Auditor, GitHub Trending Datasets Tracker, JSON Schema Visualizer, UK Public Data Tracker, Diagram Editor, App Store Compliance Checker, Web Vitals Analyzer, Argument Mapper, Local-First Research Dashboard, AI Coding Agent Control Breakdown Logger, AI Content Crediting Trust Signal Tool, Human-AI Chain-of-Thought Collaboration Workspace.</description>
