@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Local PDF & OCR Workbench changelog — release notes, version history, MIT/Apache-2.0 source.">
-  <title>Changelog | Local PDF & OCR Workbench | Horizon Inc.</title>
+  <meta name="description" content="Local PDF Workbench changelog — release notes, version history, MIT/Apache-2.0 source.">
+  <title>Changelog | Local PDF Workbench | Horizon Inc.</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 </head>
@@ -52,14 +52,14 @@
           <span class="release-status status-released">Released</span>
         </div>
         <ul class="release-items">
-          <li><strong>PDF text extraction</strong> — Extract text from any PDF using pdf.js (client-side)</li>
-          <li><strong>OCR for scanned documents</strong> — tesseract.js WebAssembly OCR, works offline after initial load</li>
-          <li><strong>Merge PDFs</strong> — Combine multiple PDFs into one using pdf-lib</li>
-          <li><strong>Split PDFs</strong> — Extract pages into separate PDF files</li>
-          <li><strong>Redact content</strong> — Black out sensitive text before sharing</li>
-          <li><strong>Sign documents</strong> — Draw or upload a signature and apply to any page</li>
-          <li><strong>Compress PDFs</strong> — Reduce file size without quality loss</li>
-          <li><strong>Page reordering</strong> — Drag and drop to reorder pages</li>
+          <li><strong>PDF text extraction</strong> — Extract text from text-based PDFs using pdf.js (client-side)</li>
+          <li><strong>Page navigation</strong> — Previous/next page controls with keyboard shortcuts</li>
+          <li><strong>Page rotation</strong> — Rotate pages 90° clockwise</li>
+          <li><strong>Print page</strong> — Print current page via browser print dialog</li>
+          <li><strong>Download page as PNG</strong> — Download rendered page as image</li>
+          <li><strong>Download text as .txt</strong> — Save extracted text to file</li>
+          <li><strong>Batch processing</strong> — Queue multiple PDFs for sequential processing</li>
+          <li><strong>Dark/light mode</strong> — Theme toggle for comfortable viewing</li>
           <li><strong>100% client-side</strong> — No uploads, no server, no accounts</li>
           <li><strong>Offline-capable</strong> — Service worker caching + IndexedDB storage</li>
           <li><strong>No watermarks</strong> — Ever. On any feature.</li>

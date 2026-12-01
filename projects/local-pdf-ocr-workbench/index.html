@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Local PDF & OCR Workbench — extract text and data from PDFs entirely in your browser. No uploads, no server.">
-  <title>Local PDF & OCR Workbench | Horizon Inc.</title>
+  <meta name="description" content="Local PDF Workbench — extract text from PDFs entirely in your browser. No uploads, no server.">
+  <title>Local PDF Workbench | Horizon Inc.</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 </head>
@@ -15,7 +15,7 @@
         <div class="brand-mark">QW</div>
         <div class="brand-text">
           <span class="brand-name">Horizon Inc.</span>
-          <span class="brand-sub">Local PDF &amp; OCR Workbench</span>
+          <span class="brand-sub">Local PDF Workbench</span>
         </div>
       </div>
       <div class="app-actions">
@@ -56,7 +56,7 @@
         <div class="empty-card">
           <div class="empty-icon">📄</div>
           <h2>Open a PDF</h2>
-          <p>Extract text and run OCR entirely in your browser. No uploads, no server, your files never leave this device.</p>
+          <p>Extract text from PDFs entirely in your browser. No uploads, no server, your files never leave this device.</p>
           <div class="empty-actions">
             <button class="btn btn-primary" id="browse-btn">Browse Files</button>
             <button class="btn btn-outline" id="demo-btn">⚡ Try Demo Invoice</button>
@@ -126,7 +126,7 @@
             </div>
           </div>
 
-          <div class="ocr-panel">
+          <div class="text-panel">
             <div class="panel-header">
               <span class="panel-title">Extracted Text</span>
               <div class="panel-actions">
@@ -134,27 +134,27 @@
                 <button class="btn btn-sm btn-outline" id="download-text">Download .txt</button>
               </div>
             </div>
-            <div class="ocr-output">
-              <textarea id="ocr-text" readonly placeholder="Extracted text will appear here..."></textarea>
+            <div class="text-output">
+              <textarea id="extracted-text" readonly placeholder="Extracted text will appear here..."></textarea>
             </div>
           </div>
         </div>
 
-        <div class="ocr-section">
-          <div class="ocr-controls">
+        <div class="text-section">
+          <div class="text-controls">
             <select id="ocr-lang" class="select">
               <option value="en">English</option>
               <option value="en-GB">English (UK)</option>
             </select>
-            <button class="btn btn-primary" id="start-ocr">Run OCR Scan</button>
+            <button class="btn btn-primary" id="start-ocr">Extract Text</button>
           </div>
-          <div class="ocr-progress" id="ocr-progress" style="display:none;">
+          <div class="text-progress" id="text-progress" style="display:none;">
             <div class="progress-track">
-              <div class="progress-bar" id="ocr-bar"></div>
+              <div class="progress-bar" id="text-bar"></div>
             </div>
-            <span class="progress-label" id="ocr-label">Initializing…</span>
+            <span class="progress-label" id="text-label">Initializing…</span>
           </div>
-          <div id="ocr-result" style="margin-top:var(--spacing-4);"></div>
+          <div id="text-result" style="margin-top:var(--spacing-4);"></div>
         </div>
       </div>
     </main>

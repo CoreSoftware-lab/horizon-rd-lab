@@ -1,7 +1,7 @@
 {
-  "name": "Horizon Inc. — Local PDF & OCR Workbench",
+  "name": "Horizon Inc. — Local PDF Workbench",
   "short_name": "Flagship Workbench",
-  "description": "100% local PDF processing and OCR. Your files never leave this device. Works offline after first load.",
+  "description": "100% local PDF processing. Extract text from PDFs entirely in your browser. No uploads, no server. Works offline after first load.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
