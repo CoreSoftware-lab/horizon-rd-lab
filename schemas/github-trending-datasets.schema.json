@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "GitHub Trending Datasets",
+  "description": "Strict schema for data/github-trending-datasets.json published by the GitHub Trending Datasets cron pipeline.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["repo","description","stars","forks"],
+    "properties": {
+      "repo": { "type": "string", "pattern": "^/[^/]+/[^/]+$" },
+      "description": { "type": "string" },
+      "stars": { "type": "integer", "minimum": 0 },
+      "forks": { "type": "integer", "minimum": 0 }
+    },
+    "additionalProperties": false
+  }
+}
