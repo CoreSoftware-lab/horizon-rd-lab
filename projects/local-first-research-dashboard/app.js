@@ -1,0 +1,1 @@
+console.log("Local First Research Dashboard prototype loaded");

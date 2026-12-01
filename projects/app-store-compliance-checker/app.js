@@ -1,0 +1,1 @@
+console.log("App Store Compliance Checker prototype loaded");

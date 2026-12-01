@@ -1,0 +1,1 @@
+console.log("Browser Web Vitals Analyzer prototype loaded");

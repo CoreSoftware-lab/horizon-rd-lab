@@ -1,0 +1,1 @@
+console.log("Client‑Side Argument Mapper prototype loaded");

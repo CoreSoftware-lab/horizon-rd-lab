@@ -1,0 +1,1 @@
+console.log("Client‑Side Diagram Editor prototype loaded");

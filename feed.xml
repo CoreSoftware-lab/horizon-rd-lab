@@ -1,16 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<rss version="2.0">
-<channel>
-  <title>Horizon Inc. R&amp;D Lab</title>
-  <link>https://horizon-rd-lab.pages.dev/</link>
-  <description>Zero-cost static web utilities and self-updating public data trackers by Horizon Inc.</description>
-  <lastBuildDate>Tue, 01 Dec 2026 18:00:00 GMT</lastBuildDate>
-  <item>
-    <title>Horizon Cycle Heartbeat — R&amp;D Cycle #1 (6-hour run)</title>
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Horizon Inc. R&amp;D Lab</title>
     <link>https://horizon-rd-lab.pages.dev/</link>
-    <guid>https://horizon-rd-lab.pages.dev/heartbeat-2026-12-01t18-00-00z</guid>
-    <pubDate>Tue, 01 Dec 2026 18:00:00 GMT</pubDate>
-    <description>Scheduled SCOUT &rarr; BUILD &rarr; GATEKEEPER &rarr; PUBLISH cycle run. Static HTML/CSS/JS/JSON only, zero-cost, Cloudflare Pages free tier.</description>
-  </item>
-</channel>
+    <description>Zero-cost static web utilities and self-updating public data trackers</description>
+    <lastBuildDate>2026-12-01T18:00:00Z</lastBuildDate>
+    <item>
+      <title>R&amp;D Cycle #1 Complete</title>
+      <link>https://horizon-rd-lab.pages.dev/</link>
+      <description>9 static prototypes deployed: SEO Auditor, GitHub Trending Datasets Tracker, JSON Schema Visualizer, Diagram Editor, App Store Compliance Checker, Web Vitals Analyzer, Argument Mapper, Local-First Research Dashboard, UK Public Data Tracker.</description>
+      <pubDate>2026-12-01T18:00:00Z</pubDate>
+    </item>
+  </channel>
 </rss>
