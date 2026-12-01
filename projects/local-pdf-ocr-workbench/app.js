@@ -24,7 +24,7 @@
       });
     }).finally(() => {
       el.loadingOverlay.style.display = 'none';
-    };
+    }
   }
 
   function loadPdfData(data, fileName) {
