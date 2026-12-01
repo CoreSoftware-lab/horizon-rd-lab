@@ -9,6 +9,8 @@ const PRELOAD_ASSETS = [
   "./manifest.json",
   "./offline.html",
   "./lib/idb.js",
+  "./pdf.min.js",
+  "./pdf.worker.min.js",
 ];
 
 // Install: cache static assets for offline-first operation
