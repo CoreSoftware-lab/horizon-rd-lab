@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UK Public Data Tracker | Horizon Inc.</title>
+  <meta name="description" content="Self-updating tracker of UK public datasets from data.gov.uk — updated daily via GitHub Actions. Filter by category, search, export JSON/CSV.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>UK Public Data Tracker</h1>
+    <p class="tagline">Monitoring UK public datasets from data.gov.uk (Open Government Licence v3.0) &middot; Updated daily via GitHub Actions cron</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="meta">
+        <span id="updated">Last updated: —</span>
+        <span id="count">0 datasets</span>
+      </div>
+      <div class="filters">
+        <label>
+          <span>Category</span>
+          <select id="category-filter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label>
+          <span>Search</span>
+          <input type="search" id="search" placeholder="Search title, description, organisation…">
+        </label>
+        <div class="actions">
+          <button id="btn-export-json" class="btn">Export JSON</button>
+          <button id="btn-export-csv" class="btn">Export CSV</button>
+          <button id="btn-notify" class="btn notify">Enable change alerts</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <table id="datasets-table">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Dataset</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Organisation</th>
+            <th>Resources</th>
+            <th>Last checked</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <p id="empty" class="hidden">No datasets match your filters.</p>
+      <p id="hint" class="hint">Data is sanitised on publish (scripts/HTML stripped) to prevent XSS and prompt injection.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Horizon Inc. R&amp;D Lab &middot; Zero-cost, static-first &middot; Data via data.gov.uk CKAN API, deployed on Cloudflare Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

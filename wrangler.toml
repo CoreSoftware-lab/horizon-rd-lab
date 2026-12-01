@@ -2,5 +2,12 @@ name = "horizon-rd-lab"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "dist"
 
+# Cloudflare Workers scheduled task (cron trigger) for the UK Public Data Tracker.
+# Runs daily and refreshes the tracker dataset from data.gov.uk.
+# Deployed by Alex. Writes normalised JSON to the UK_PUBLIC_DATA KV namespace
+# (binding created by Alex in the Cloudflare dashboard).
+[[triggers]]
+crons = ["0 2 * * *"]
+
 [[observability.enabled]]
 logs = "enabled"

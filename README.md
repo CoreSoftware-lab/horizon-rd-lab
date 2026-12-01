@@ -17,6 +17,7 @@ Built for GitHub Actions + Cloudflare Pages deployment.
 | Static Site SEO Auditor | Planned | Client-side SEO audit tool |
 | GitHub Trending Datasets Tracker | Planned | Self-updating dataset discovery dashboard |
 | JSON Schema Validator & Visualizer | Planned | Client-side JSON schema validation |
+| UK Public Data Tracker | Build | Self-updating tracker of UK public datasets (data.gov.uk), daily cron, /data/uk-public-datasets.json |
 
 ## Deployment
 

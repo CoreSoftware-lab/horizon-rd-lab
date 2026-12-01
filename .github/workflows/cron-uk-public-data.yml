@@ -1,0 +1,36 @@
+name: Cron — UK Public Data Tracker
+
+on:
+  schedule:
+    # Daily refresh, well within the 10 min/run AO Protocol limit.
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+jobs:
+  update-uk-public-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Fetch, deduplicate, sanitise, publish UK public datasets
+        id: normalize
+        run: |
+          python3 scripts/uk-public-data-tracker.py
+
+      - name: Validate published JSON
+        run: |
+          python3 -m json.tool data/uk-public-datasets.json > /dev/null
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "Horizon Inc Bot"
+          git config user.email "bot@horizon-inc.internal"
+          git add data/uk-public-datasets.json
+          git commit -m "chore: update UK public datasets" || echo "No changes to commit"
+          git push || echo "Push skipped"
