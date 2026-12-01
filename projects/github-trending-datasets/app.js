@@ -15,15 +15,39 @@
       updatedEl.textContent = 'Last updated: ' + new Date().toLocaleDateString();
       countEl.textContent = datasets.length + ' datasets';
 
-      tbody.innerHTML = datasets.map(d => `
-        <tr>
-          <td><a href="https://github.com${d.repo}" target="_blank" rel="noopener">${d.repo}</a></td>
-          <td>${d.description || '—'}</td>
-          <td class="stars">${d.stars.toLocaleString()}</td>
-          <td>${d.forks.toLocaleString()}</td>
-          <td class="tags">dataset</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = '';
+      datasets.forEach(function (d) {
+        const tr = document.createElement('tr');
+
+        const td1 = document.createElement('td');
+        const a = document.createElement('a');
+        a.href = 'https://github.com' + d.repo;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = d.repo;
+        td1.appendChild(a);
+        tr.appendChild(td1);
+
+        const td2 = document.createElement('td');
+        td2.textContent = d.description || '—';
+        tr.appendChild(td2);
+
+        const td3 = document.createElement('td');
+        td3.className = 'stars';
+        td3.textContent = d.stars.toLocaleString();
+        tr.appendChild(td3);
+
+        const td4 = document.createElement('td');
+        td4.textContent = d.forks.toLocaleString();
+        tr.appendChild(td4);
+
+        const td5 = document.createElement('td');
+        td5.className = 'tags';
+        td5.textContent = 'dataset';
+        tr.appendChild(td5);
+
+        tbody.appendChild(tr);
+      });
     })
     .catch(() => {
       emptyEl.classList.remove('hidden');

@@ -6,6 +6,24 @@
   const scoreEl = document.getElementById('score');
   const checksEl = document.getElementById('checks');
 
+  const URL_SAFELIST = [
+    'https://example.com',
+    'https://github.com',
+    'https://cloudflare.com',
+    'https://github.io',
+    'https://horizon-inc.example.com'
+  ];
+
+  function isUrlAllowed(url) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+      return URL_SAFELIST.some(base => parsed.origin === base || parsed.hostname.endsWith('.' + base.replace('https://', '').replace('http://', '')));
+    } catch (e) {
+      return false;
+    }
+  }
+
   auditBtn.addEventListener('click', async () => {
     const url = urlInput.value.trim();
     const html = htmlInput.value.trim();
@@ -14,6 +32,10 @@
     if (html) {
       pageHtml = html;
     } else if (url) {
+      if (!isUrlAllowed(url)) {
+        alert('URL not allowed. Only whitelisted origins may be fetched.');
+        return;
+      }
       try {
         const res = await fetch(url);
         pageHtml = await res.text();
@@ -89,12 +111,20 @@
     if (score < 0) score = 0;
 
     scoreEl.textContent = `${score}/100`;
-    checksEl.innerHTML = checks.map(c => `
-      <div class="check">
-        <span class="${c.pass ? 'pass' : 'fail'}">${c.pass ? '✓' : '✗'}</span>
-        ${c.name}${c.detail ? ' — ' + c.detail : ''}
-      </div>
-    `).join('');
+    checksEl.innerHTML = '';
+    checks.forEach(function (c) {
+      const div = document.createElement('div');
+      div.className = 'check';
+      const span = document.createElement('span');
+      span.className = c.pass ? 'pass' : 'fail';
+      span.textContent = c.pass ? '✓' : '✗';
+      div.appendChild(span);
+      div.appendChild(document.createTextNode(c.name));
+      if (c.detail) {
+        div.appendChild(document.createTextNode(' — ' + c.detail));
+      }
+      checksEl.appendChild(div);
+    });
 
     results.classList.remove('hidden');
     results.scrollIntoView({ behavior: 'smooth' });
