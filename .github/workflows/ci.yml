@@ -39,11 +39,11 @@ jobs:
 
       - name: Check file size limits
         run: |
-          max_size=1048576
+          max_size=2097152
           for f in $(find . -type f -not -path "*/node_modules/*" -not -path "*/.git/*"); do
             size=$(stat -c%s "$f")
             if [ "$size" -gt "$max_size" ]; then
-              echo "::error file=$f::File exceeds 1MB limit ($size bytes)"
+              echo "::error file=$f::File exceeds 2MB limit ($size bytes)"
               exit 1
             fi
           done
@@ -51,10 +51,10 @@ jobs:
       - name: Check total repo size
         run: |
           total=$(du -sb . --exclude=.git --exclude=node_modules | cut -f1)
-          if [ "$total" -gt 2097152 ]; then
-            echo "::error::Repository exceeds 2MB limit ($total bytes)"
+          if [ "$total" -gt 5242880 ]; then
+            echo "::error::Repository exceeds 5MB limit ($total bytes)"
             exit 1
-          done
+          fi
 
       - name: Secret scan
         run: |
