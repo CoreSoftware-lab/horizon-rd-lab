@@ -4,7 +4,13 @@
     <title>Horizon Inc. R&amp;D Lab</title>
     <link>https://horizon-rd-lab.pages.dev/</link>
     <description>Zero-cost static web utilities and self-updating public data trackers</description>
-    <lastBuildDate>2026-12-01T18:30:00Z</lastBuildDate>
+    <lastBuildDate>2026-12-01T19:00:00Z</lastBuildDate>
+    <item>
+      <title>Flagship #1: Local PDF & OCR Workbench Published</title>
+      <link>https://horizon-rd-lab.pages.dev/projects/local-pdf-ocr-workbench/index.html</link>
+      <description>Local PDF & OCR Workbench with offline-first capability — Service Worker caching, IndexedDB local storage, 100% client-side processing. Your files never leave this device.</description>
+      <pubDate>2026-12-01T19:00:00Z</pubDate>
+    </item>
     <item>
       <title>R&amp;D Cycle #2 Complete</title>
       <link>https://horizon-rd-lab.pages.dev/</link>
