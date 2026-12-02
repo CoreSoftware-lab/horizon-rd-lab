@@ -9,6 +9,10 @@ const PRELOAD_ASSETS = [
   "./manifest.json",
   "./offline.html",
   "./lib/idb.js",
+  "./lib/pdf-lib.min.js",
+  "./lib/tesseract.min.js",
+  "./lib/tesseract-worker.min.js",
+  "./lib/tesseract-core.wasm",
   "./pdf.min.js",
   "./pdf.worker.min.js",
 ];

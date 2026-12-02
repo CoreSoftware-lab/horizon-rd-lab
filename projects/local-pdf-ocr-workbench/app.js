@@ -136,8 +136,8 @@
     pdfjsLib.GlobalWorkerOptions.workerSrc = './pdf.worker.min.js';
 
     if (window.Tesseract) {
-      Tesseract.workerPath = './tesseract-worker.min.js';
-      Tesseract.corePath = './tesseract-core.wasm';
+      Tesseract.workerPath = './lib/tesseract-worker.min.js';
+      Tesseract.corePath = './lib/tesseract-core.wasm';
     }
 
     const savedTheme = localStorage.getItem('theme') || 'dark';
