@@ -203,7 +203,7 @@ class WebGPURenderer {
       params.width,
       params.height
     ]);
-    this.deviceQueue.writeBuffer(this.buffer, 0, bufferData);
+    this.deviceQueue.writeBuffer(this.buffer, 0, buffer);
   }
   
   render(canvasContext) {
@@ -220,7 +220,7 @@ class WebGPURenderer {
     };
     
     // Update buffer
-    const bufferData = new Float32Array([
+    const buffer = new Float32Array([
       this.params.scale,
       this.params.rotation,
       this.params.x,
@@ -228,7 +228,7 @@ class WebGPURenderer {
       this.params.width,
       this.params.height
     ]);
-    this.deviceQueue.writeBuffer(this.buffer, 0, bufferData);
+    this.deviceQueue.writeBuffer(this.buffer, 0, buffer);
     
     // Submit compute pass
     const encoder = this.device.createCommandEncoder();
