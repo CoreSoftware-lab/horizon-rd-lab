@@ -21,6 +21,7 @@
       <div class="global-actions">
         <button class="btn btn-icon" id="print-btn" title="Print document" aria-label="Print document">🖨️</button>
         <button class="btn btn-icon" id="download-btn" title="Download current document" aria-label="Download current document">⬇️</button>
+    <button class="btn btn-icon" id="close-sidebar" title="Close sidebar" aria-label="Close sidebar">◀</button>
         <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
       </div>
       <div class="offline-badge">
@@ -125,6 +126,7 @@
           <button class="btn btn-outline" id="merge-btn" title="Merge multiple PDFs">📎 Merge</button>
           <button class="btn btn-outline" id="split-btn" title="Split PDF into separate files">✂️ Split</button>
           <button class="btn btn-outline" id="reorder-btn" title="Reorder pages (drag thumbnails)">🔀 Reorder</button>
+          <button class="btn btn-outline" id="rotate-btn" title="Rotate page (90°)">↻</button>
         </div>
       </section>
 
@@ -159,6 +161,7 @@
             </select>
           </label>
           <button class="btn btn-primary" id="run-ocr-btn" title="Run OCR on current document" disabled>🔍 Run OCR</button>
+          <button class="btn btn-primary" id="start-ocr" title="Run OCR on current document" disabled>🔍 Start OCR</button>
           <div class="progress-track" id="ocr-progress" style="display:none;">
             <div class="progress-bar" id="ocr-bar"></div>
           </div>
@@ -175,5 +178,6 @@
   <script src="lib/pdf-lib.min.js"></script>
   <script src="lib/tesseract.min.js"></script>
   <script src="app.js"></script>
+  <script>(function(){const t=document.getElementById('theme-toggle');const h=document.documentElement;const s=localStorage.getItem('theme');if(s){h.setAttribute('data-theme',s)}else if(window.matchMedia('(prefers-color-scheme: dark)').matches){h.setAttribute('data-theme','dark')}t.addEventListener('click',()=>{const c=h.getAttribute('data-theme');const n=c==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('theme',n)})})();</script>
 </body>
 </html>
