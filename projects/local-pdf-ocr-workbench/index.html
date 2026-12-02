@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Local PDF Workbench — extract text from PDFs entirely in your browser. No uploads, no server.">
+  <meta name="description" content="Local PDF Workbench — full-featured PDF toolkit: merge, split, rotate, sign, OCR. 100% client-side, offline-ready.">
   <title>Local PDF Workbench | Horizon Inc.</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
@@ -12,175 +12,168 @@
   <header class="app-header">
     <div class="app-header-inner">
       <div class="brand">
-        <div class="brand-mark">QW</div>
+        <div class="brand-mark">HI</div>
         <div class="brand-text">
           <span class="brand-name">Horizon Inc.</span>
           <span class="brand-sub">Local PDF Workbench</span>
         </div>
       </div>
-      <div class="app-actions">
-        <button class="btn btn-icon" id="print-btn" title="Print document">🖨️</button>
-        <button class="btn btn-icon" id="download-btn" title="Download extracted text">⬇️</button>
+      <div class="global-actions">
+        <button class="btn btn-icon" id="print-btn" title="Print document" aria-label="Print document">🖨️</button>
+        <button class="btn btn-icon" id="download-btn" title="Download current document" aria-label="Download current document">⬇️</button>
         <button class="btn btn-icon" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
       </div>
       <div class="offline-badge">
         <span class="status-indicator status-online"></span>
-        <span class="badge-text">100% Local &amp; Offline Ready — Your Files Never Leave This Device</span>
-      </div>
-      <div class="engine-badge" id="webgpu-status-container" style="display:none;">
-        <span class="status-indicator" id="webgpu-dot"></span>
-        <span class="badge-text" id="webgpu-status">Initializing WebGPU…</span>
+        <span class="badge-text">100% Local & Offline Ready — Your Files Never Leave This Device</span>
       </div>
     </div>
   </header>
 
   <div class="app-shell">
-    <aside class="sidebar">
-      <div class="sidebar-header">
-        <h3>Document</h3>
-        <button class="btn btn-sm btn-outline" id="close-sidebar" title="Close sidebar">×</button>
+    <!-- LEFT PANE: Page Thumbnails + Organize -->
+    <aside class="pane pane-left" id="pane-thumbnails">
+      <div class="pane-header">
+        <h3>Pages</h3>
+        <div class="pane-actions">
+          <button class="btn btn-sm btn-icon" id="add-pages-btn" title="Add PDF pages" aria-label="Add PDF pages">➕</button>
+          <button class="btn btn-sm btn-icon" id="collapse-thumbs" title="Collapse" aria-label="Collapse thumbnails">◀</button>
+        </div>
       </div>
-      <div class="page-list" id="page-list">
-        <!-- Page thumbnails injected here -->
-        <div class="empty-pages">
+      <div class="thumb-list" id="thumb-list">
+        <div class="empty-thumbs">
           <span class="empty-icon">📄</span>
           <p>No document loaded</p>
-          <p class="hint">Drop a PDF or click Browse to get started</p>
+          <p class="hint">Drop a PDF or click Browse</p>
         </div>
+      </div>
+      <div class="thumb-toolbar">
+        <button class="btn btn-sm" id="rotate-left-btn" title="Rotate selected page left" disabled>↶</button>
+        <button class="btn btn-sm" id="rotate-right-btn" title="Rotate selected page right" disabled>↷</button>
+        <button class="btn btn-sm" id="delete-page-btn" title="Delete selected page" disabled>🗑️</button>
+        <button class="btn btn-sm" id="move-up-btn" title="Move page up" disabled>⬆️</button>
+        <button class="btn btn-sm" id="move-down-btn" title="Move page down" disabled>⬇️</button>
       </div>
     </aside>
 
-    <main class="app-main">
-      <!-- Empty state -->
+    <!-- CENTER PANE: PDF Canvas + Signature/Annotation -->
+    <main class="pane pane-center" id="pane-center">
       <div class="empty-state" id="empty-state">
         <div class="empty-card">
           <div class="empty-icon">📄</div>
           <h2>Open a PDF</h2>
-          <p>Extract text from PDFs entirely in your browser. No uploads, no server, your files never leave this device.</p>
+          <p>Full-featured PDF toolkit: merge, split, rotate, sign, OCR. 100% client-side, offline-ready.</p>
           <div class="empty-actions">
             <button class="btn btn-primary" id="browse-btn">Browse Files</button>
-            <button class="btn btn-outline" id="demo-btn">⚡ Try Demo Invoice</button>
+            <button class="btn btn-outline" id="demo-btn">⚡ Generate Real Sample PDF</button>
           </div>
-          <div class="drop-hint">Or drag and drop a PDF anywhere on this page</div>
+          <div class="drop-hint">Or drag and drop PDF(s) anywhere</div>
         </div>
       </div>
 
-      <input type="file" id="file-input" accept="application/pdf" style="display:none;" aria-hidden="true" />
+      <input type="file" id="file-input" accept="application/pdf" multiple style="display:none;" aria-hidden="true" />
 
-      <!-- Batch processing panel -->
-      <div class="batch-panel" id="batch-panel" style="display:none;">
-        <div class="batch-header">
-          <span class="batch-title">Batch Queue</span>
-          <div class="batch-controls">
-            <button class="btn btn-sm btn-outline" id="clear-batch">Clear</button>
-            <button class="btn btn-sm btn-outline" id="select-file-btn">Add Files</button>
+      <div class="canvas-container" id="canvas-container" style="display:none;">
+        <div class="canvas-toolbar">
+          <div class="zoom-controls">
+            <button class="btn btn-sm" id="zoom-out-btn" title="Zoom out">−</button>
+            <span id="zoom-level">100%</span>
+            <button class="btn btn-sm" id="zoom-in-btn" title="Zoom in">+</button>
+            <button class="btn btn-sm" id="zoom-fit-btn" title="Fit to width">⛶</button>
+          </div>
+          <div class="page-nav">
+            <button class="btn btn-sm" id="prev-page-btn" title="Previous page" disabled>←</button>
+            <span class="page-indicator"><span id="page-num">1</span> / <span id="page-count">1</span></span>
+            <button class="btn btn-sm" id="next-page-btn" title="Next page" disabled>→</button>
           </div>
         </div>
-        <div class="batch-progress">
-          <div class="progress-row">
-            <span class="progress-label" id="overall-progress">0%</span>
-            <div class="progress-track">
-              <div class="progress-bar" id="overall-progress-bar"></div>
-            </div>
+        <div class="pdf-viewport">
+          <canvas id="pdf-canvas"></canvas>
+          <div class="loading-overlay" id="loading-overlay">
+            <div class="spinner"></div>
+            <span>Rendering page…</span>
           </div>
-          <div class="progress-row">
-            <span class="progress-label" id="file-progress">0%</span>
-            <div class="progress-track">
-              <div class="progress-bar" id="file-progress-bar"></div>
-            </div>
+          <div class="signature-overlay" id="signature-overlay" style="display:none;">
+            <canvas id="signature-canvas"></canvas>
           </div>
-          <span class="batch-status" id="status-text">Ready</span>
         </div>
-        <div class="batch-file-list" id="batch-file-list"></div>
       </div>
 
-      <!-- Workbench (hidden until document loaded) -->
-      <div class="workbench" id="workbench" style="display:none;">
-        <div class="workbench-header">
-          <div class="doc-info">
-            <span class="doc-name" id="doc-name">document.pdf</span>
-            <span class="doc-meta" id="doc-meta">—</span>
+      <!-- Signature pad modal -->
+      <div class="modal" id="signature-modal" style="display:none;">
+        <div class="modal-content">
+          <h3>Draw Signature</h3>
+          <canvas id="signature-pad"></canvas>
+          <div class="sig-controls">
+            <button class="btn btn-outline" id="clear-sig">Clear</button>
+            <button class="btn btn-primary" id="apply-sig">Apply</button>
           </div>
-          <div class="view-controls">
-            <button class="btn btn-sm btn-outline" id="rotate-btn" title="Rotate page">𔃐</button>
-          </div>
-        </div>
-        <div class="workbench-body">
-          <div class="preview-panel">
-            <div class="preview-header">
-              <span class="preview-title">Document Preview</span>
-              <div class="page-info">
-                <span id="page-num">1</span> of <span id="page-count">1</span>
-              </div>
-            </div>
-            <div class="pdf-viewport">
-              <canvas id="pdf-canvas"></canvas>
-              <div class="loading-overlay" id="loading-overlay">
-                <div class="spinner"></div>
-                <span>Rendering page…</span>
-              </div>
-            </div>
-            <div class="nav-controls">
-              <button class="btn btn-sm btn-outline" id="prev-page" disabled>← Prev</button>
-              <button class="btn btn-sm btn-outline" id="next-page" disabled>Next →</button>
-            </div>
-          </div>
-
-          <div class="text-panel">
-            <div class="panel-header">
-              <span class="panel-title">Extracted Text</span>
-              <div class="panel-actions">
-                <button class="btn btn-sm btn-outline" id="copy-text">Copy</button>
-                <button class="btn btn-sm btn-outline" id="download-text">Download .txt</button>
-              </div>
-            </div>
-            <div class="text-output">
-              <textarea id="extracted-text" readonly placeholder="Extracted text will appear here..."></textarea>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-section">
-          <div class="text-controls">
-            <select id="ocr-lang" class="select">
-              <option value="en">English</option>
-              <option value="en-GB">English (UK)</option>
-            </select>
-            <button class="btn btn-primary" id="start-ocr">Extract Text</button>
-          </div>
-          <div class="text-progress" id="text-progress" style="display:none;">
-            <div class="progress-track">
-              <div class="progress-bar" id="text-bar"></div>
-            </div>
-            <span class="progress-label" id="text-label">Initializing…</span>
-          </div>
-          <div id="text-result" style="margin-top:var(--spacing-4);"></div>
         </div>
       </div>
     </main>
+
+    <!-- RIGHT PANE: Organize, Sign, Export, OCR -->
+    <aside class="pane pane-right" id="pane-right">
+      <div class="pane-header">
+        <h3>Actions</h3>
+        <button class="btn btn-sm btn-icon" id="collapse-right" title="Collapse" aria-label="Collapse actions">▶</button>
+      </div>
+
+      <section class="action-section">
+        <h4>Organize</h4>
+        <div class="btn-grid">
+          <button class="btn btn-outline" id="merge-btn" title="Merge multiple PDFs">📎 Merge</button>
+          <button class="btn btn-outline" id="split-btn" title="Split PDF into separate files">✂️ Split</button>
+          <button class="btn btn-outline" id="reorder-btn" title="Reorder pages (drag thumbnails)">🔀 Reorder</button>
+        </div>
+      </section>
+
+      <section class="action-section">
+        <h4>Sign & Annotate</h4>
+        <div class="btn-grid">
+          <button class="btn btn-outline" id="add-signature-btn" title="Add signature" disabled>✍️ Signature</button>
+          <button class="btn btn-outline" id="add-text-btn" title="Add text annotation" disabled>📝 Text</button>
+          <button class="btn btn-outline" id="add-stamp-btn" title="Add timestamp stamp" disabled>🕐 Stamp</button>
+        </div>
+      </section>
+
+      <section class="action-section">
+        <h4>Export</h4>
+        <div class="btn-grid">
+          <button class="btn btn-primary" id="download-pdf-btn" title="Download PDF" disabled>💾 Download PDF</button>
+          <button class="btn btn-outline" id="download-text-btn" title="Download extracted text" disabled>⬇️ Text</button>
+          <button class="btn btn-outline" id="copy-text-btn" title="Copy extracted text" disabled>📋 Copy</button>
+        </div>
+      </section>
+
+      <section class="action-section">
+        <h4>OCR / Text Extraction</h4>
+        <div class="ocr-controls">
+          <label>Language:
+            <select id="ocr-lang">
+              <option value="eng">English</option>
+              <option value="eng+fra">English + French</option>
+              <option value="eng+deu">English + German</option>
+              <option value="eng+spa">English + Spanish</option>
+              <option value="eng+chi_sim">English + Chinese (Simplified)</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="run-ocr-btn" title="Run OCR on current document" disabled>🔍 Run OCR</button>
+          <div class="progress-track" id="ocr-progress" style="display:none;">
+            <div class="progress-bar" id="ocr-bar"></div>
+          </div>
+          <span class="ocr-status" id="ocr-status"></span>
+        </div>
+        <div class="text-output" style="display:none;">
+          <textarea id="extracted-text" readonly placeholder="Extracted text will appear here…"></textarea>
+        </div>
+      </section>
+    </aside>
   </div>
 
-  <footer class="app-footer">
-    <div class="container">
-      <p>&copy; 2026 Horizon Inc. All rights reserved.</p>
-      <p class="footer-note">Built for the Horizon Inc. Autonomous Operations Protocol v1.0</p>
-    </div>
-  </footer>
-
-  <!-- Toast notifications -->
-  <div class="toast-container" id="toast-container"></div>
-
-  <!-- pdf.js -->
-  <script src="pdf.min.js"></script>
+  <script src="lib/pdf.min.js"></script>
+  <script src="lib/pdf-lib.min.js"></script>
+  <script src="lib/tesseract.min.js"></script>
   <script src="app.js"></script>
-  <script>
-    (function(){
-      const toggle = document.getElementById('theme-toggle');
-      const html = document.documentElement;
-      const saved = localStorage.getItem('theme');
-      if (saved) { html.setAttribute('data-theme', saved); }
-      else if (window.matchMedia('(prefers-color-scheme: dark)').matches) { html.setAttribute('data-theme', 'dark'); }
-    })();
-  </script>
 </body>
 </html>
